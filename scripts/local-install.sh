@@ -16,7 +16,7 @@ APP_ID="com.prakashjoshipax.VoiceInk"
 SUPPORT="$HOME/Library/Application Support/$APP_ID"
 DEST="$HOME/Applications/VoiceInk.app"
 DERIVED="$REPO/.local-build"
-BUILT="$DERIVED/Build/Products/Debug/VoiceInk.app"
+BUILT="$DERIVED/Build/Products/Release/VoiceInk.app"
 BACKUP="${VOICEINK_BACKUP:-$HOME/VoiceInk-backup-$(date +%Y-%m-%d)}"
 LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 
@@ -82,7 +82,9 @@ step "Building VoiceInk"
 #     and forcing a cold re-resolve of all 28 packages every single run;
 #   - it omits -skipPackagePluginValidation, so it dies on mlx-swift's "CudaBuild"
 #     plugin, whose trust prompt cannot be answered from a non-interactive shell.
-xcodebuild -project "$REPO/VoiceInk.xcodeproj" -scheme VoiceInk -configuration Debug \
+# Release, not Debug: since upstream 711297b Debug builds "VoiceInk Dev" with
+# bundle id .dev, which would not see the existing history.
+xcodebuild -project "$REPO/VoiceInk.xcodeproj" -scheme VoiceInk -configuration Release \
   -derivedDataPath "$DERIVED" \
   -xcconfig "$REPO/LocalBuild.xcconfig" \
   -skipPackagePluginValidation -skipMacroValidation \
